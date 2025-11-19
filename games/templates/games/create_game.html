@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create New Game</title>
+</head>
+<body>
+  <h1>Empezar un juego nuevo</h1>
+
+  <form method="POST">
+    {% csrf_token %}
+    <label for="room_name">Nombre de sala:</label>
+    <input type="text" id="room_name" name="room_name" required>
+    <button type="submit">Create Game</button>
+  </form>
+
+  <p><a href="{% url 'game_list' %}">Volver a la lista de partidas</a></p>
+</body>
+</html>

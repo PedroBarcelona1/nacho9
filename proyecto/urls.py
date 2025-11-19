@@ -27,7 +27,10 @@ urlpatterns = [
     path('', views.homepage, name='homepage'),
     path('app/', include('app.urls')),
     path('users/', include('users.urls')), 
+    path('games/', include('games.urls')),
     path("__reload__/", include("django_browser_reload.urls")),
 ]
 
-urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+if settings.DEBUG:
+    urlpatterns += static(settings.STATIC_URL, document_root=settings.STATICFILES_DIRS[0])
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

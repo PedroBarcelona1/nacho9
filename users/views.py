@@ -23,10 +23,12 @@ def login_view(request):
         if form.is_valid():
             user = form.get_user()
             login(request, user)
+            '''
+            if request.POST['next']:
+                redirect(request.POST['next'])'''
             return redirect ('homepage')
-        
     else:
-        form = AuthenticationForm()
+        form = AuthenticationForm() 
     
     return render(request, 'users/login.html', {'form': form, 'next': request.GET.get('next')})
 

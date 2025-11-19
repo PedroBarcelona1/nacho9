@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tic Tac Toe Games</title>
+</head>
+<body>
+  <h1>Partidas Activas</h1>
+
+  <ul>
+    {% for game in games %}
+      <li>
+        {{ game.room_name }} - {{ game.state }} (Owner: {{ game.owner.username }})
+        <a href="{% url 'game_view' game.id %}">Jugar / Ver</a>
+        {% if request.user == game.owner %}
+        <form method="POST" action="{% url 'delete_game' game.id %}" style="display:inline;">
+          {% csrf_token %}
+          <button type="submit">Eliminar</button>
+        </form>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>No hay juegos aún.</li>
+    {% endfor %}
+  </ul>
+
+  <a href="{% url 'create_game' %}">Start a New Game</a>
+</body>
+</html>
+

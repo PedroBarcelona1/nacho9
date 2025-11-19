@@ -1,19 +1,11 @@
+<!DOCTYPE html>
 {% extends "base.html" %}
 {% load static %}
 
-<!DOCTYPE html>
-<html>
-    <title>homepage</title>
-    <meta charset="UTF-8">
 {% block content %}
-<body>
-    <div>
-        <section>
-            <h1 class="flex justify-center font-bold text-5xl">Titulo </h1>
-            <p class="flex justify-center">Este texto esta hecho para fines demostrativos</p>
-            <img src="{% static 'images/imagen6.jpg' %}" class="scale-50 block mx-auto" >
-        </section>
-    </div>
-</body>
-{% endblock content %}
-<html>
+<section class="text-center py-10">
+    <h1 class="font-bold text-5xl mb-4">Título</h1>
+    <p class="mb-6">Este texto está hecho para fines demostrativos</p>
+    <img src="{% static 'image/paisaje1.jpg' %}" alt="Foto" class="scale-50 mx-auto">
+</section>
+{% endblock %}
